@@ -7,13 +7,11 @@ exports.login = async (req, res) => {
   const adminHash = process.env.ADMIN_PASSWORD_HASH;
   const secret = process.env.JWT_SECRET;
 
-  const missing = ['ADMIN_EMAIL', 'ADMIN_PASSWORD_HASH', 'JWT_SECRET'].filter((k) => process.env[k] === undefined || process.env[k] === '');
-  if (missing.length > 0) {
-    console.error('Auth env missing:', missing.join(', '));
+  if (!adminEmail || !adminHash || !secret) {
+    console.error('Auth env missing: ADMIN_EMAIL / ADMIN_PASSWORD_HASH / JWT_SECRET');
     return res.status(500).json({ success: false, message: 'Server auth is not configured' });
   }
-
-  if (typeof email !== 'string' || typeof password !== 'string' || email === '' || password === '') {
+  if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
     return res.status(400).json({ success: false, message: 'Email and password are required' });
   }
 
@@ -25,7 +23,7 @@ exports.login = async (req, res) => {
   }
   const emailOk = email.trim().toLowerCase() === adminEmail.trim().toLowerCase();
 
-  if (emailOk === false || passOk === false) {
+  if (!emailOk || !passOk) {
     return res.status(401).json({ success: false, message: 'Invalid email or password' });
   }
   const token = jwt.sign({ role: 'admin', email: adminEmail }, secret, { expiresIn: '8h' });
