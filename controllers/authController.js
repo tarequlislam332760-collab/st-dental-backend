@@ -9,7 +9,7 @@ exports.login = async (req, res) => {
 
   if (!adminEmail || !adminHash || !secret) {
     console.error('Auth env missing: ADMIN_EMAIL / ADMIN_PASSWORD_HASH / JWT_SECRET');
-    return res.status(500).json({ success: false, message: 'Server auth is not configured' });
+    return res.status(500).json({ success: false, message: 'Server auth is not configured', present: { ADMIN_EMAIL: Boolean(adminEmail), ADMIN_PASSWORD_HASH: Boolean(adminHash), JWT_SECRET: Boolean(secret) } });
   }
   if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
     return res.status(400).json({ success: false, message: 'Email and password are required' });
