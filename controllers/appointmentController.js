@@ -8,6 +8,9 @@ const createAppointment = async (req, res) => {
         const service = req.body.service || req.body.department || req.body.selectDepartment;
         const appointmentDate = req.body.appointmentDate || req.body.preferredDate || req.body.date;
         const timeSlot = req.body.timeSlot || req.body.preferredTime || req.body.time;
+        const email = req.body.email || '';
+        const serviceDetail = req.body.serviceDetail || '';
+        const notes = req.body.notes || req.body.message || '';
 
         // চেক করা হচ্ছে সব ডাটা আছে কি না
         if (!name || !phone || !service || !appointmentDate || !timeSlot) {
@@ -23,7 +26,10 @@ const createAppointment = async (req, res) => {
             phone, 
             service, 
             appointmentDate, 
-            timeSlot 
+            timeSlot,
+            email,
+            serviceDetail,
+            notes
         });
 
         res.status(201).json({ success: true, data: appointment });
