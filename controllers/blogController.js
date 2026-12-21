@@ -12,7 +12,7 @@ const getBlogs = async (req, res) => {
 
 // ২. নতুন ব্লগ সেভ করা
 const createBlog = async (req, res) => {
-    const { title, content, image, category, author } = req.body;
+    const { title, content, image, category, author, publishedAt } = req.body;
 
     // ভ্যালিডেশন
     if (!title || !content) {
@@ -25,7 +25,8 @@ const createBlog = async (req, res) => {
             content, 
             image, 
             category,
-            author: author || 'Admin' 
+            author: author || 'Admin',
+            publishedAt: publishedAt ? new Date(publishedAt) : undefined 
         });
         res.status(201).json(newBlog);
     } catch (error) {
